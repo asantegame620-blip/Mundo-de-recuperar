@@ -31,10 +31,10 @@ namespace CopiaMundo
                 args.Player.SendErrorMessage("Error: No se encuentra el archivo " + origen);
                 return;
             }
-
+            
             File.Copy(origen, destino, true);
-            TShock.Utils.Broadcast("El mundo se reiniciara en 3 segundos...", 255, 255, 0);
-            Environment.Exit(0);
+            TShock.Utils.StopServer(false, "El mundo se ha restaurado. Reiniciando...");
+            
         }
     }
 }
