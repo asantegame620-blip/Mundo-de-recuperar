@@ -4,24 +4,37 @@ using Terraria;
 using TerrariaApi.Server;
 using TShockAPI;
 
-[ApiVersion(2, 1)]
-public class CopiaMundo : TerrariaPlugin
+namespace CopiaMundo
 {
-    public override string Name => "CopiaMundo";
-    public override Version Version => new Version(1, 0);
-    public override string Author => "Admin";
-
-    public CopiaMundo(Main game) : base(game) { }
-
-    public override void Initialize()
+    [ApiVersion(2, 1)]
+    public class CopiaMundo : TerrariaPlugin
     {
-        Commands.ChatCommands.Add(new Command("tshock.admin", CopiarYApagar, "restaurarmapa"));
-    }
+        public override string Name => "CopiaMundo";
+        public override string Author => "Asante";
+        public override string Description => "Restaura el mundo desde la carpeta molde";
+        public override Version Version => new Version(1, 0, 0);
 
-    private void CopiarYApagar(CommandArgs args)
-    {
-        File.Copy("/home/container/molde/Caos.wld", "/home/container/Caos.wld", true);
-        TShock.Utils.Broadcast("El mundo se reiniciara en 3 segundos...", 255, 200, 0);
-        Environment.Exit(0);
+        public CopiaMundo(Main game) : base(game) { }
+
+        public override void Initialize()
+        {
+            Commands.ChatCommands.Add(new Command("tshock.admin", RestaurarMapa, "restaurarmapa"));
+        }
+
+        private void RestaurarMapa(CommandArgs args)
+        {
+            string origen = "/home/container/molde/world.wld";
+            string destino = "/home/container/world.wld";
+
+            if (!File.Exists(origen))
+            {
+                args.Player.SendErrorMessage("Error: No se encuentra el archivo " + origen);
+                return;
+            }
+
+            File.Copy(origen, destino, true);
+            TShock.Utils.Broadcast("El mundo se reiniciara en 3 segundos...", 255, 255, 0);
+            Environment.Exit(0);
+        }
     }
 }
